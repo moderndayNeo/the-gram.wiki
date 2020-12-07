@@ -47,6 +47,12 @@ has_many :inward_follows,
 
 has_many :followers, through: :inward_follows, source: :follower
 
+has_many :saves,
+   class_name: :Save,
+   foreign_key: :user_id
+
+has_many :saved_posts, through: :saves, source: :post
+
 has_one_attached :photo
 ```
 
@@ -173,4 +179,33 @@ belongs_to :follower,
 belongs_to :followee,
    class_name: :User,
    foreign_key: :followee_id
+```
+
+## `saves`
+
+| column name  | data type | details |
+| ------------- | ------------- | --------|
+| `id`  | integer  | not null, primary key |
+| `user_id`  | integer  | not null, foreign key (User) |
+| `post_id`  | integer  | not null, foreign key (Post) |
+| `created_at`  | datetime  | not null |
+| `updated_at`  | datetime  | not null |
+
+### Index
+
+```rb
+* index on `user_id`
+* index on `post_id`
+```
+
+### Associations
+```rb
+
+belongs_to :user,
+   class_name: :User,
+   foreign_key: :user_id
+
+belongs_to :post,
+   class_name: :Post,
+   foreign_key: :post_id
 ```
