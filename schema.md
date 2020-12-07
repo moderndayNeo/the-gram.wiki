@@ -28,26 +28,24 @@
 has_many :posts
 class_name: :Post
 foreign_key: :author_id
-
-has_many :likes, through: :posts, source: :likes
+dependent: :destroy
 
 has_many :comments
 class_name: :Comment
 foreign_key: :author_id
+dependent: :destroy
 
-has_many :likes, through: :comments, source: :likes
-
-has_many :followed_users
+has_many :outward_follows
 class_name: :Follow
 foreign_key: :follower_id
 
-has_many :followees, through: :followed_users, source: :followee
+has_many :followed_users, through: :outward_follows, source: :followee
 
-has_many :following_users
+has_many :inward_follows
 class_name: :Follow
 foreign_key: :followee_id
 
-has_many :followers, through: :following_users, source: :follower
+has_many :followers, through: :inward_follows, source: :follower
 
 has_one_attached :photo
 ```
@@ -57,8 +55,8 @@ has_one_attached :photo
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `author_id`  | string  | not null, foreign key (User), indexed |
-| `caption`  | string  | not null |
+| `author_id`  | integer  | not null, foreign key (User), indexed |
+| `caption`  | string  | null, length (2200) |
 | `location`  | string  | null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
@@ -67,6 +65,7 @@ has_one_attached :photo
 
 ```rb
 * index on `author_id`
+* index on `created_at`
 ```
 
 ### Associations
@@ -76,11 +75,12 @@ belongs_to :author
 class_name: :User
 foreign_key: :author_id
 
-has_many :likes, as: :likeable
+has_many :likes, as: :likeable, dependent: :destroy
 
 has_many :comments
 class_name: :Comment
 foreign_key :post_id
+dependent: :destroy
 
 has_one_attached :photo
 ```
@@ -90,8 +90,9 @@ has_one_attached :photo
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `author_id`  | integer  | not null |
-| `parent_comment_id`  | integer  | null |
+| `author_id`  | integer  | not null, foreign key (User) |
+| `post_id`  | integer  | not null, indexed, foreign key (Post) |
+| `parent_comment_id`  | integer  | null, foreign key (Comment) |
 | `content`  | string  | not null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
@@ -99,34 +100,51 @@ has_one_attached :photo
 ### Associations
 ```rb
 has_many :likes, as: :likeable
-```
-```rb
+
+has_many :replies
+class_name: :Comment
+foreign_key: :parent_comment_id
+dependent: :destroy
+
 belongs_to :author
-class_name: :User,
+class_name: :User
 foreign_key: :author_id
-```
-```rb
+
 belongs_to :comment
 class_name: :Comment
 foreign_key: :parent_comment_id
 optional: :true
-```
 
+belongs_to :post
+class_name: :Post
+foreign_key: :post_id
+```
 
 ### `likes`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
+| `liker_id`  | integer  | not null, foreign key (User) |
 | `likeable_id`  | integer  | not null |
 | `likeable_type`  | integer  | not null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
+### Index
+
+```rb
+* index on `liker_id, unique: true`
+```
+
 ### Associations
 
 ```rb
 belongs_to :likeable, polymorphic: true
+
+belongs_to :liker
+class_name: :User
+foreign_key: :liker_id
 ```
 
 
@@ -145,8 +163,11 @@ belongs_to :likeable, polymorphic: true
 ## Associations
 
 ```rb
-belongs_to :follower, class_name: :User
-```
-```rb
-    belongs_to :followee, class_name: :User
+belongs_to :follower
+class_name: :User
+foreign_key: :follower_id
+
+belongs_to :followee
+class_name: :User
+foreign_key: :followee_id
 ```
