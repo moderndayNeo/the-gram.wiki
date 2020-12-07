@@ -1,0 +1,6 @@
+# Backend Routes
+
+***
+## HTML
+***
+** `GET /`
