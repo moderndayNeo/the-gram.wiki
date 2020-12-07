@@ -1,4 +1,4 @@
-let state = {
+`let state = {
     entities: {
         users: {
             1: {
@@ -38,3 +38,4 @@ let state = {
     },
     ui: {},
 }
+`
