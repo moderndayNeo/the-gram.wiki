@@ -111,9 +111,9 @@ has_one_attached :photo
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `author_id`  | integer  | not null, foreign key (User) |
+| `author_id`  | integer  | not null, indexed, foreign key (User) |
 | `post_id`  | integer  | not null, indexed, foreign key (Post) |
-| `parent_comment_id`  | integer  | null, foreign key (Comment) |
+| `parent_comment_id`  | integer  | null, indexed, foreign key (Comment) |
 | `content`  | string  | not null, length (300) |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
@@ -175,7 +175,7 @@ belongs_to :liker,
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `follower_id`  | integer  | not null |
+| `follower_id`  | integer  | not null, foreign_key (User) |
 | `followee_id`  | integer  | not null, polymorphic (User, Hashtag) |
 | `followee_type`  | string  | not null |
 | `created_at`  | datetime  | not null |
@@ -189,20 +189,6 @@ belongs_to :followee, polymorphic: true
 belongs_to :follower,
 class_name: :User,
 foreign_key: :follower_id
-```
-
-### Associations
-
-```rb
-belongs_to :followable, polymorphic: true
-
-belongs_to :follower,
-   class_name: :User,
-   foreign_key: :follower_id
-
-belongs_to :followee,
-   class_name: :User,
-   foreign_key: :followable_id
 ```
 
 ## `saves`
@@ -276,7 +262,7 @@ belongs_to :user, --- change
 ### Associations
 ```rb
 has_many :taggings,
-   class_name: :Tagging
+   class_name: :Tagging,
    foreign_key: :hashtag_id
 
 has_many :posts, through: :taggings, source: :post
@@ -312,6 +298,6 @@ belongs_to :post,
    foreign_key: :post_id
 
 belongs_to :hashtag,
-   class_name: :Hashtag
+   class_name: :Hashtag,
    foreign_key: :hashtag_id
 ```
