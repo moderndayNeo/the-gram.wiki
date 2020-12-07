@@ -25,25 +25,25 @@
 ### Associations
 
 ```rb
-has_many :posts
-class_name: :Post
-foreign_key: :author_id
-dependent: :destroy
+has_many :posts,
+   class_name: :Post,
+   foreign_key: :author_id,
+   dependent: :destroy
+   
+has_many :comments,
+   class_name: :Comment,
+   foreign_key: :author_id,
+   dependent: :destroy
 
-has_many :comments
-class_name: :Comment
-foreign_key: :author_id
-dependent: :destroy
-
-has_many :outward_follows
-class_name: :Follow
-foreign_key: :follower_id
+has_many :outward_follows,
+   class_name: :Follow,
+   foreign_key: :follower_id
 
 has_many :followed_users, through: :outward_follows, source: :followee
 
-has_many :inward_follows
-class_name: :Follow
-foreign_key: :followee_id
+has_many :inward_follows,
+   class_name: :Follow,
+   foreign_key: :followee_id
 
 has_many :followers, through: :inward_follows, source: :follower
 
@@ -71,16 +71,16 @@ has_one_attached :photo
 ### Associations
 
 ```rb
-belongs_to :author
-class_name: :User
-foreign_key: :author_id
+belongs_to :author,
+   class_name: :User,
+   foreign_key: :author_id
 
-has_many :likes, as: :likeable, dependent: :destroy
+has_many :likes, as: :likeable
 
-has_many :comments
-class_name: :Comment
-foreign_key :post_id
-dependent: :destroy
+has_many :comments,
+   class_name: :Comment,
+   foreign_key: :post_id,
+   dependent: :destroy
 
 has_one_attached :photo
 ```
@@ -101,23 +101,23 @@ has_one_attached :photo
 ```rb
 has_many :likes, as: :likeable
 
-has_many :replies
-class_name: :Comment
-foreign_key: :parent_comment_id
-dependent: :destroy
+has_many :replies,
+   class_name: :Comment,
+   foreign_key: :parent_comment_id,
+   dependent: :destroy
 
-belongs_to :author
-class_name: :User
-foreign_key: :author_id
+belongs_to :author,
+   class_name: :User,
+   foreign_key: :author_id
 
-belongs_to :comment
-class_name: :Comment
-foreign_key: :parent_comment_id
-optional: :true
+belongs_to :comment,
+   class_name: :Comment,
+   foreign_key: :parent_comment_id,
+   optional: :true
 
-belongs_to :post
-class_name: :Post
-foreign_key: :post_id
+belongs_to :post,
+   class_name: :Post,
+   foreign_key: :post_id
 ```
 
 ### `likes`
@@ -142,13 +142,10 @@ foreign_key: :post_id
 ```rb
 belongs_to :likeable, polymorphic: true
 
-belongs_to :liker
-class_name: :User
-foreign_key: :liker_id
+belongs_to :liker,
+   class_name: :User,
+   foreign_key: :liker_id
 ```
-
-
-
 
 ### `follows`
 
@@ -163,11 +160,11 @@ foreign_key: :liker_id
 ## Associations
 
 ```rb
-belongs_to :follower
-class_name: :User
-foreign_key: :follower_id
+belongs_to :follower,
+   class_name: :User,
+   foreign_key: :follower_id
 
-belongs_to :followee
-class_name: :User
-foreign_key: :followee_id
+belongs_to :followee,
+   class_name: :User,
+   foreign_key: :followee_id
 ```
