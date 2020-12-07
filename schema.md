@@ -50,7 +50,7 @@ has_many :followers, through: :inward_follows, source: :follower
 has_one_attached :photo
 ```
 
-### `posts`
+## `posts`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
@@ -85,7 +85,7 @@ has_many :comments,
 has_one_attached :photo
 ```
 
-### `comments`
+## `comments`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
@@ -93,9 +93,15 @@ has_one_attached :photo
 | `author_id`  | integer  | not null, foreign key (User) |
 | `post_id`  | integer  | not null, indexed, foreign key (Post) |
 | `parent_comment_id`  | integer  | null, foreign key (Comment) |
-| `content`  | string  | not null |
+| `content`  | string  | not null, length (300) |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
+
+### Index
+
+```rb
+* index on `post_id`
+```
 
 ### Associations
 ```rb
@@ -120,14 +126,14 @@ belongs_to :post,
    foreign_key: :post_id
 ```
 
-### `likes`
+## `likes`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
 | `liker_id`  | integer  | not null, foreign key (User) |
 | `likeable_id`  | integer  | not null |
-| `likeable_type`  | integer  | not null |
+| `likeable_type`  | string  | not null, polymorphic (Post, Comment) |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
@@ -147,7 +153,7 @@ belongs_to :liker,
    foreign_key: :liker_id
 ```
 
-### `follows`
+## `follows`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
@@ -157,7 +163,7 @@ belongs_to :liker,
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
-## Associations
+### Associations
 
 ```rb
 belongs_to :follower,
