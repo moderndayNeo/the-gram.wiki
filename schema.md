@@ -20,6 +20,15 @@
 * index on `email, unique: true`
 * index on `session_token, unique: true`
 
+## Relations
+
+* 
+```rb
+has_many :posts
+class_name: :Post
+foreign_key: :author_id
+```
+
 
 ## `posts`
 
