@@ -35,17 +35,25 @@ has_many :comments,
    foreign_key: :author_id,
    dependent: :destroy
 
-has_many :outward_follows,
-   class_name: :Follow,
-   foreign_key: :follower_id
+has_many :follows, -> { where followee_type: "User" },
+    class_name: :Follow,
+    foreign_key: :followee_id
 
-has_many :followed_users, through: :outward_follows, source: :followee
+has_many :followers, through: :follows, source: :follower
 
-has_many :inward_follows,
-   class_name: :Follow,
-   foreign_key: :followee_id
+has_many :outgoing_follows,
+    class_name: :Follow,
+    foreign_key: :follower_id
 
-has_many :followers, through: :inward_follows, source: :follower
+has_many :followed_users,
+    through: :outgoing_follows,
+    source_type: :User,
+    source: :followee
+
+has_many :followed_hashtags,
+    through: :outgoing_follows,
+    source_type: :Hashtag,
+    source: :followee
 
 has_many :saves,
    class_name: :Save,
@@ -114,6 +122,8 @@ has_one_attached :photo
 
 ```rb
 * index on `post_id`
+* index on `author_id`
+* index on `parent_comment_id`
 ```
 
 ### Associations
@@ -129,7 +139,7 @@ belongs_to :author,
    class_name: :User,
    foreign_key: :author_id
 
-belongs_to :comment,
+belongs_to :parent_comment,
    class_name: :Comment,
    foreign_key: :parent_comment_id,
    optional: :true
@@ -145,16 +155,10 @@ belongs_to :post,
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
 | `liker_id`  | integer  | not null, foreign key (User) |
-| `likeable_id`  | integer  | not null |
-| `likeable_type`  | string  | not null, polymorphic (Post, Comment) |
+| `likeable_id`  | integer  | not null, polymorphic (Post, Comment) |
+| `likeable_type`  | string  | not null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
-
-### Index
-
-```rb
-* index on `liker_id, unique: true`
-```
 
 ### Associations
 
@@ -172,20 +176,33 @@ belongs_to :liker,
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
 | `follower_id`  | integer  | not null |
-| `followee_id`  | integer  | not null |
+| `followee_id`  | integer  | not null, polymorphic (User, Hashtag) |
+| `followee_type`  | string  | not null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
 ### Associations
 
 ```rb
+belongs_to :followee, polymorphic: true
+
+belongs_to :follower,
+class_name: :User,
+foreign_key: :follower_id
+```
+
+### Associations
+
+```rb
+belongs_to :followable, polymorphic: true
+
 belongs_to :follower,
    class_name: :User,
    foreign_key: :follower_id
 
 belongs_to :followee,
    class_name: :User,
-   foreign_key: :followee_id
+   foreign_key: :followable_id
 ```
 
 ## `saves`
@@ -263,6 +280,12 @@ has_many :taggings,
    foreign_key: :hashtag_id
 
 has_many :posts, through: :taggings, source: :post
+
+has_many :follows, -> { where followee_type: 'Hashtag' },
+    class_name: :Follow,
+    foreign_key: :followee_id
+
+has_many :followers, through: :follows, source: :follower
 ```
 
 ## `taggings`
