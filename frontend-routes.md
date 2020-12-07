@@ -10,3 +10,22 @@
     * `ExplorePage`
 * `/users/:userId`
     * `UserShowPage`
+* `/upload`
+    * `PostForm`
+* `/create/style`
+    * `PostStylePage`
+* `/create/details`
+    * `PostDetailsPage`
+* `/accounts/activity`
+    * `Notifications`
+    * `SuggestedPosts`
+* `/<username>`
+    * `UserShowPage`
+* `/accounts/edit`
+    * `UserEditPage`
+* `/<username>/feed`
+    * `UserFeed`
+* `/<username>/saved`
+    * `UserSavedPage`
+* `/<username>/tagged`
+    * `UserTaggedPosts`
