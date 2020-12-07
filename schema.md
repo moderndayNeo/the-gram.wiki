@@ -14,22 +14,37 @@
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
-## Index
+### Index
 
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
 
-## Relations
+### Associations
 
 ```rb
 has_many :posts
 class_name: :Post
 foreign_key: :author_id
 ```
+```rb
+has_many :comments
+class_name: :Comment
+foreign_key: :author_id
+```
+
+```rb
+has_many :likes, through: :comments, source: :likes
+```
+
+```rb
+has_many :followers
+class_name: :User
+```
 
 
-## `posts`
+
+### `posts`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
@@ -40,20 +55,46 @@ foreign_key: :author_id
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
-## Index
+### Index
 
 * index on `author_id`
 
-## Relations
+### Associations
 
 ```rb
 belongs_to :author
 class_name: :User
 foreign_key: :author_id
 ```
+```rb
+has_many :likes, as: :likeable
+```
 
-## `comments`
+### `comments`
 
-## `likes`
+### Associations
+```rb
+has_many :likes, as: :likeable
+```
 
-## `follows`
+
+### `likes`
+
+| column name  | data type | details |
+| ------------- | ------------- | --------|
+| `id`  | integer  | not null, primary key |
+| `likeable_id`  | integer  | not null |
+| `likeable_type`  | integer  | not null |
+| `created_at`  | datetime  | not null |
+| `updated_at`  | datetime  | not null |
+
+### Associations
+
+```rb
+belongs_to :likeable, polymorphic: true
+```
+
+
+
+
+### `follows`
