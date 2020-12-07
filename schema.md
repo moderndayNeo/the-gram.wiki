@@ -88,6 +88,13 @@ has_many :comments,
    foreign_key: :post_id,
    dependent: :destroy
 
+has_many :taggings,
+   class_name: :Tagging,
+   foreign_key: :post_id,
+   dependent: :destroy
+
+has_many :hashtags, through: :taggings, source: :hashtag
+
 has_one_attached :photo
 ```
 
@@ -281,7 +288,7 @@ belongs_to :post,
    class_name: :Post,
    foreign_key: :post_id
 
-belongs_to :user,
-   class_name: :User
-   foreign_key: :user_id
+belongs_to :hashtag,
+   class_name: :Hashtag
+   foreign_key: :hashtag_id
 ```
