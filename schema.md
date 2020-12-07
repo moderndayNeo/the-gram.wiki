@@ -5,10 +5,10 @@
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `username`  | string  | not null, indexed, unique |
-| `name`  | string  | not null, indexed |
-| `email`  | string  | not null, indexed, unique |
-| `bio`  | string  | null |
+| `username`  | string  | not null, indexed, unique, length (30) |
+| `name`  | string  | not null, length (30) |
+| `email`  | string  | not null, indexed, unique, length (254) |
+| `bio`  | string  | null, length (150) |
 | `password_digest`  | string  | not null |
 | `session_token`  | string  | not null, indexed, unique |
 | `created_at`  | datetime  | not null |
@@ -16,9 +16,11 @@
 
 ### Index
 
+```rb
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
+```
 
 ### Associations
 
@@ -26,41 +28,36 @@
 has_many :posts
 class_name: :Post
 foreign_key: :author_id
-```
-```rb
+
+has_many :likes, through: :posts, source: :likes
+
 has_many :comments
 class_name: :Comment
 foreign_key: :author_id
-```
 
-```rb
 has_many :likes, through: :comments, source: :likes
-```
 
-```rb
 has_many :followed_users
 class_name: :Follow
 foreign_key: :follower_id
-```
-```rb
+
 has_many :followees, through: :followed_users, source: :followee
-```
-```rb
+
 has_many :following_users
 class_name: :Follow
-foreign_key: :followee_id, 
-```
-```rb
-has_many :followers, through: :following_users, source: :follower
-```
+foreign_key: :followee_id
 
+has_many :followers, through: :following_users, source: :follower
+
+has_one_attached :photo
+```
 
 ### `posts`
 
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `author_id`  | string  | not null, indexed, unique |
+| `author_id`  | string  | not null, foreign key (User), indexed |
 | `caption`  | string  | not null |
 | `location`  | string  | null |
 | `created_at`  | datetime  | not null |
@@ -68,7 +65,9 @@ has_many :followers, through: :following_users, source: :follower
 
 ### Index
 
+```rb
 * index on `author_id`
+```
 
 ### Associations
 
@@ -76,9 +75,14 @@ has_many :followers, through: :following_users, source: :follower
 belongs_to :author
 class_name: :User
 foreign_key: :author_id
-```
-```rb
+
 has_many :likes, as: :likeable
+
+has_many :comments
+class_name: :Comment
+foreign_key :post_id
+
+has_one_attached :photo
 ```
 
 ### `comments`
@@ -87,7 +91,7 @@ has_many :likes, as: :likeable
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
 | `author_id`  | integer  | not null |
-| `parent_id`  | integer  | null |
+| `parent_comment_id`  | integer  | null |
 | `content`  | string  | not null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
@@ -101,7 +105,12 @@ belongs_to :author
 class_name: :User,
 foreign_key: :author_id
 ```
-
+```rb
+belongs_to :comment
+class_name: :Comment
+foreign_key: :parent_comment_id
+optional: :true
+```
 
 
 ### `likes`
