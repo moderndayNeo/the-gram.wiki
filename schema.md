@@ -22,7 +22,6 @@
 
 ## Relations
 
-* 
 ```rb
 has_many :posts
 class_name: :Post
@@ -44,6 +43,15 @@ foreign_key: :author_id
 ## Index
 
 * index on `author_id`
+
+## Relations
+
+```rb
+belongs_to :author
+class_name: :User
+foreign_key: :author_id
+```
+
 
 ## `comments`
 
