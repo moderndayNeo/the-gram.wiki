@@ -186,8 +186,8 @@ belongs_to :followee,
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `user_id`  | integer  | not null, foreign key (User) |
-| `post_id`  | integer  | not null, foreign key (Post) |
+| `user_id`  | integer  | not null, indexed, foreign key (User) |
+| `post_id`  | integer  | not null, indexed, foreign key (Post) |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
@@ -208,4 +208,70 @@ belongs_to :user,
 belongs_to :post,
    class_name: :Post,
    foreign_key: :post_id
+```
+
+## `notifications`
+
+| column name  | data type | details |
+| ------------- | ------------- | --------|
+| `id`  | integer  | not null, primary key |
+| `notified_user_id`  | integer  | not null, foreign key (User) |
+| `notifying_user_id`  | integer  | not null, foreign key (User) |
+| ``  | integer  | not null, foreign key (User) |
+| `created_at`  | datetime  | not null |
+| `updated_at`  | datetime  | not null |
+
+### Index
+
+```rb
+* index on `user_id` --- change
+```
+
+### Associations
+```rb
+
+belongs_to :user, --- change
+   class_name: :User,
+   foreign_key: :user_id
+```
+
+## `hashtags`
+
+| column name  | data type | details |
+| ------------- | ------------- | --------|
+| `id`  | integer  | not null, primary key |
+| `notified_user_id`  | integer  | not null, foreign key (User) |
+| `notifying_user_id`  | integer  | not null, foreign key (User) |
+| ``  | integer  | not null, foreign key (User) |
+| `created_at`  | datetime  | not null |
+| `updated_at`  | datetime  | not null |
+
+
+
+## `taggings`
+
+| column name  | data type | details |
+| ------------- | ------------- | --------|
+| `id`  | integer  | not null, primary key |
+| `post_id`  | integer  | not null, foreign key (Post) |
+| `hashtag_id`  | integer  | not null, foreign key (Hashtag) |
+| `created_at`  | datetime  | not null |
+| `updated_at`  | datetime  | not null |
+
+### Index
+
+```rb
+* index on [`hashtag_id`, `post_id`] `unique: true`
+* index on `post_id`
+```
+
+### Associations
+```rb
+belongs_to :post,
+   class_name: :Post,
+   foreign_key: :post_id
+
+belongs_to :user,
+   class_name: :User
+   foreign_key: :user_id
 ```
