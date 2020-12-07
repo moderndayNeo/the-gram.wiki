@@ -2,11 +2,11 @@
 
 ## HTML
 
-** `GET /` `StaticPagesController#root`
+* `GET /` `StaticPagesController#root`
 
 ## API Endpoints
 
-###`users`
+`#users`
 * `GET /api/users` - returns the information for all users
 * `POST /api/users` - sign up
 * `PUT /api/users/:id` - update a user's information
