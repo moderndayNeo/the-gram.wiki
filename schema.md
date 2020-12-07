@@ -1,0 +1,3 @@
+# Postgres Database Schema
+
+# `users`
