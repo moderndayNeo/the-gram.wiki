@@ -240,13 +240,23 @@ belongs_to :user, --- change
 | column name  | data type | details |
 | ------------- | ------------- | --------|
 | `id`  | integer  | not null, primary key |
-| `notified_user_id`  | integer  | not null, foreign key (User) |
-| `notifying_user_id`  | integer  | not null, foreign key (User) |
-| ``  | integer  | not null, foreign key (User) |
+| `tag_name`  | string  | not null |
 | `created_at`  | datetime  | not null |
 | `updated_at`  | datetime  | not null |
 
+### Index
+```rb
+* index on `tag_name, unique: true`
+```
 
+### Associations
+```rb
+has_many :taggings,
+   class_name: :Tagging
+   foreign_key: :hashtag_id
+
+has_many :posts, through: :taggings, source: :post
+```
 
 ## `taggings`
 
@@ -261,7 +271,7 @@ belongs_to :user, --- change
 ### Index
 
 ```rb
-* index on [`hashtag_id`, `post_id`] `unique: true`
+* index on `[hashtag_id, post_id] unique: true`
 * index on `post_id`
 ```
 
