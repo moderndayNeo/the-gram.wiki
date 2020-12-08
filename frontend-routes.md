@@ -52,3 +52,8 @@
     * `SuggestedPosts`
 * `/accounts/edit`
     * `UserEditPage`
+
+***
+
+* `/direct`
+    * `DirectMessenger`
