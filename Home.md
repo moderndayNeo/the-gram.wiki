@@ -1,7 +1,7 @@
-Welcome to the unstagram wiki!
+Welcome to the The-gram wiki!
 
 # Unstagram Design Documents
-[Unstagram Live](#link-to-unstagram)
+[the-gram Live](#link-to-the-gram)
 
 * [MVP List](../mvp-list)
 * [Schema](../schema)
