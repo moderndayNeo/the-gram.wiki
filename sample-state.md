@@ -1,4 +1,5 @@
 ```js
+{
     entities: {
         users: {
             1: {
@@ -104,9 +105,12 @@
     session: { id: 2 }, // current_user's id OR null (not logged in)
     errors: {
         session: [],
+        login: ['Incorrect username/password combination'],
     },
     ui: {
         // ui-relevant state data goes here. No db data here
-        loading: false
+        loading: true / false,
+        modal: true / false,
     },
+}
 ```
