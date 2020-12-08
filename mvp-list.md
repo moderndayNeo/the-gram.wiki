@@ -1,6 +1,6 @@
 # MVP List
 
-Unstagram, an Instagram clone, is a social media application that allows users to publicly share image posts that can be viewed and liked by other users.
+the-gram, an Instagram clone, is a social media application that allows users to publicly share image posts that can be viewed and liked by other users.
 
 ## 1. Hosting on Heroku (09/12/2020)
 ## 2. New account creation, login, and guest/demo login (11/12/2020, 2 days)
