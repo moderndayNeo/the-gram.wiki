@@ -11,3 +11,10 @@ Unstagram, an Instagram clone, is a social media application that allows users t
 * Logged in users can create posts
 * Users can view a list of posts
 * Logged in users can edit existing posts
+## 4. Likes and Comments (16/12/2020, 3 days)
+* Users can like a post
+* Users can comment on a post
+* Users can like a comment
+* Users can reply to a comment
+## 5. Follows (17/12/2020, 1 day)
+* Users can follow each other
