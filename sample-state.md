@@ -1,3 +1,5 @@
+
+***
 ```js
 let state = {
     entities: {
@@ -40,3 +42,55 @@ let state = {
     ui: {},
 }
 ```
+***
+
+
+posts = {
+    1: {
+        id: 1,
+        author_id: 3,
+        caption: 'Back in the muay thai gym!',
+        likes: {
+            1: {
+                id: 1,
+                liker_id: 5
+            },
+            2: {
+                id: 7,
+                liker_id: 9
+            }
+        },
+        comments: {
+            1: {
+                id: 1,
+                author_id: 5,
+                content: 'Dust them gloves off',
+                comments: {
+                    4: {
+                        id: 4,
+                        author_id: 3,
+                        content: "It's been too long"
+                    }
+                },
+                likes: {
+                    1: {
+                        id: 17,
+                        liker_id: 32
+                    },
+                    2: {
+                        id: 19,
+                        liker_id: 12
+                    }
+                }
+            },
+            2: {
+                id: 3,
+                author_id: 7,
+                content: 'Ahhh can\'t wait to get back!'
+            }
+        }
+    },
+    2: {
+
+    }
+}
