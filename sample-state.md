@@ -45,7 +45,8 @@ let state = {
 ***
 
 
-posts = {
+***js
+let posts = {
     1: {
         id: 1,
         author_id: 3,
@@ -94,3 +95,5 @@ posts = {
 
     }
 }
+
+***
