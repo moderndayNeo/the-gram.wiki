@@ -45,7 +45,8 @@ let state = {
 ***
 
 
-***js
+***
+```js
 let posts = {
     1: {
         id: 1,
@@ -95,5 +96,5 @@ let posts = {
 
     }
 }
-
+```
 ***
