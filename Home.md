@@ -1,4 +1,4 @@
-Welcome to the The-gram wiki!
+Welcome to the the-gram wiki!
 
 # Unstagram Design Documents
 [the-gram Live](#link-to-the-gram)
