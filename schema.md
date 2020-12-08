@@ -2,17 +2,17 @@
 
 ## `users`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `username`  | string  | not null, indexed, unique, length (30) |
-| `name`  | string  | not null, length (30) |
-| `email`  | string  | not null, indexed, unique, length (254) |
-| `bio`  | string  | null, length (150) |
-| `password_digest`  | string  | not null |
-| `session_token`  | string  | not null, indexed, unique |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name       | data type | details                                 |
+| ----------------- | --------- | --------------------------------------- |
+| `id`              | integer   | not null, primary key                   |
+| `username`        | string    | not null, indexed, unique, length (30)  |
+| `name`            | string    | not null, length (30)                   |
+| `email`           | string    | not null, indexed, unique, length (254) |
+| `bio`             | string    | null, length (150)                      |
+| `password_digest` | string    | not null                                |
+| `session_token`   | string    | not null, indexed, unique               |
+| `created_at`      | datetime  | not null                                |
+| `updated_at`      | datetime  | not null                                |
 
 ### Index
 
@@ -29,7 +29,7 @@ has_many :posts,
    class_name: :Post,
    foreign_key: :author_id,
    dependent: :destroy
-   
+
 has_many :comments,
    class_name: :Comment,
    foreign_key: :author_id,
@@ -61,19 +61,23 @@ has_many :saves,
 
 has_many :saved_posts, through: :saves, source: :post
 
+has_many :notifications,
+    class_name: :Notification,
+    foreign_key: :notified_user_id
+
 has_one_attached :photo
 ```
 
 ## `posts`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `author_id`  | integer  | not null, foreign key (User), indexed |
-| `caption`  | string  | null, length (2200) |
-| `location`  | string  | null |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name  | data type | details                               |
+| ------------ | --------- | ------------------------------------- |
+| `id`         | integer   | not null, primary key                 |
+| `author_id`  | integer   | not null, foreign key (User), indexed |
+| `caption`    | string    | null, length (2200)                   |
+| `location`   | string    | null                                  |
+| `created_at` | datetime  | not null                              |
+| `updated_at` | datetime  | not null                              |
 
 ### Index
 
@@ -108,15 +112,15 @@ has_one_attached :photo
 
 ## `comments`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `author_id`  | integer  | not null, indexed, foreign key (User) |
-| `post_id`  | integer  | not null, indexed, foreign key (Post) |
-| `parent_comment_id`  | integer  | null, indexed, foreign key (Comment) |
-| `content`  | string  | not null, length (300) |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name         | data type | details                               |
+| ------------------- | --------- | ------------------------------------- |
+| `id`                | integer   | not null, primary key                 |
+| `author_id`         | integer   | not null, indexed, foreign key (User) |
+| `post_id`           | integer   | not null, indexed, foreign key (Post) |
+| `parent_comment_id` | integer   | null, indexed, foreign key (Comment)  |
+| `content`           | string    | not null, length (300)                |
+| `created_at`        | datetime  | not null                              |
+| `updated_at`        | datetime  | not null                              |
 
 ### Index
 
@@ -127,6 +131,7 @@ has_one_attached :photo
 ```
 
 ### Associations
+
 ```rb
 has_many :likes, as: :likeable
 
@@ -151,14 +156,14 @@ belongs_to :post,
 
 ## `likes`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `liker_id`  | integer  | not null, foreign key (User) |
-| `likeable_id`  | integer  | not null, polymorphic (Post, Comment) |
-| `likeable_type`  | string  | not null |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name     | data type | details                               |
+| --------------- | --------- | ------------------------------------- |
+| `id`            | integer   | not null, primary key                 |
+| `liker_id`      | integer   | not null, foreign key (User)          |
+| `likeable_id`   | integer   | not null, polymorphic (Post, Comment) |
+| `likeable_type` | string    | not null                              |
+| `created_at`    | datetime  | not null                              |
+| `updated_at`    | datetime  | not null                              |
 
 ### Associations
 
@@ -172,14 +177,14 @@ belongs_to :liker,
 
 ## `follows`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `follower_id`  | integer  | not null, foreign_key (User) |
-| `followee_id`  | integer  | not null, polymorphic (User, Hashtag) |
-| `followee_type`  | string  | not null |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name     | data type | details                               |
+| --------------- | --------- | ------------------------------------- |
+| `id`            | integer   | not null, primary key                 |
+| `follower_id`   | integer   | not null, foreign_key (User)          |
+| `followee_id`   | integer   | not null, polymorphic (User, Hashtag) |
+| `followee_type` | string    | not null                              |
+| `created_at`    | datetime  | not null                              |
+| `updated_at`    | datetime  | not null                              |
 
 ### Associations
 
@@ -187,19 +192,19 @@ belongs_to :liker,
 belongs_to :followee, polymorphic: true
 
 belongs_to :follower,
-class_name: :User,
-foreign_key: :follower_id
+   class_name: :User,
+   foreign_key: :follower_id
 ```
 
 ## `saves`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `user_id`  | integer  | not null, indexed, foreign key (User) |
-| `post_id`  | integer  | not null, indexed, foreign key (Post) |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name  | data type | details                               |
+| ------------ | --------- | ------------------------------------- |
+| `id`         | integer   | not null, primary key                 |
+| `user_id`    | integer   | not null, indexed, foreign key (User) |
+| `post_id`    | integer   | not null, indexed, foreign key (Post) |
+| `created_at` | datetime  | not null                              |
+| `updated_at` | datetime  | not null                              |
 
 ### Index
 
@@ -209,6 +214,7 @@ foreign_key: :follower_id
 ```
 
 ### Associations
+
 ```rb
 
 belongs_to :user,
@@ -222,44 +228,68 @@ belongs_to :post,
 
 ## `notifications`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `notified_user_id`  | integer  | not null, foreign key (User) |
-| `notifying_user_id`  | integer  | not null, foreign key (User) |
-| ``  | integer  | not null, foreign key (User) |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name         | data type | details                                       |
+| ------------------- | --------- | --------------------------------------------- |
+| `id`                | integer   | not null, primary key                         |
+| `notified_user_id`  | integer   | not null, indexed, foreign key (User)         |
+| `notifiable_id`     | integer   | not null, polymorphic (Like, Comment, Follow) |
+| `notifiable_type`   | string    | not null                                      |
+| `message`           | string    | not null                                      |
+| `read`              | boolean   | not null, default: false                      |
+| `source_user_id`    | integer   | not null, foreign_key (User)                  |
+| `source_post_id`    | integer   | null, foreign_key (Post)                      |
+| `source_comment_id` | integer   | null, foreign_key (Comment)                   |
+| `created_at`        | datetime  | not null                                      |
+| `updated_at`        | datetime  | not null                                      |
 
 ### Index
 
 ```rb
-* index on `user_id` --- change
+* index on `notified_user_id`
+* index on `[:notified_user_id, :activity_type, :activity_id], unique: true`
 ```
 
 ### Associations
-```rb
 
-belongs_to :user, --- change
+```rb
+belongs_to :notifiable, polymorphic: true
+
+belongs_to :notified_user,
    class_name: :User,
-   foreign_key: :user_id
+   foreign_key: :notified_user_id
+
+belongs_to :source_user,
+   class_name: :User,
+   foreign_key: :source_user_id
+
+belongs_to :source_post,
+   class_name: :Post,
+   foreign_key: :source_post_id,
+   optional: true
+
+belongs_to :source_comment,
+   class_name: :Comment,
+   foreign_key: :source_comment_id,
+   optional: true
 ```
 
 ## `hashtags`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `tag_name`  | string  | not null |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name  | data type | details               |
+| ------------ | --------- | --------------------- |
+| `id`         | integer   | not null, primary key |
+| `tag_name`   | string    | not null              |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
 
 ### Index
+
 ```rb
 * index on `tag_name, unique: true`
 ```
 
 ### Associations
+
 ```rb
 has_many :taggings,
    class_name: :Tagging,
@@ -276,13 +306,13 @@ has_many :followers, through: :follows, source: :follower
 
 ## `taggings`
 
-| column name  | data type | details |
-| ------------- | ------------- | --------|
-| `id`  | integer  | not null, primary key |
-| `post_id`  | integer  | not null, foreign key (Post) |
-| `hashtag_id`  | integer  | not null, foreign key (Hashtag) |
-| `created_at`  | datetime  | not null |
-| `updated_at`  | datetime  | not null |
+| column name  | data type | details                         |
+| ------------ | --------- | ------------------------------- |
+| `id`         | integer   | not null, primary key           |
+| `post_id`    | integer   | not null, foreign key (Post)    |
+| `hashtag_id` | integer   | not null, foreign key (Hashtag) |
+| `created_at` | datetime  | not null                        |
+| `updated_at` | datetime  | not null                        |
 
 ### Index
 
@@ -292,6 +322,7 @@ has_many :followers, through: :follows, source: :follower
 ```
 
 ### Associations
+
 ```rb
 belongs_to :post,
    class_name: :Post,
