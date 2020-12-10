@@ -1,6 +1,6 @@
 Welcome to the the-gram wiki!
 
-# Unstagram Design Documents
+# The-gram Design Documents
 [the-gram Live](https://adamjz-the-gram.herokuapp.com/#/)
 
 * [MVP List](https://github.com/moderndayNeo/the-gram/wiki/mvp-list)
