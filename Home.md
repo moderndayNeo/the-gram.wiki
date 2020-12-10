@@ -1,7 +1,7 @@
 Welcome to the the-gram wiki!
 
 # Unstagram Design Documents
-[the-gram Live](#link-to-the-gram)
+[the-gram Live](https://adamjz-the-gram.herokuapp.com/#/)
 
 * [MVP List](../mvp-list)
 * [Schema](../schema)
