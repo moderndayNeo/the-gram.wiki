@@ -1,7 +1,7 @@
 Welcome to the the-gram wiki!
 
 # The-gram Design Documents
-[the-gram Live](https://adamjz-the-gram.herokuapp.com/#/)
+[The-gram Live](https://adamjz-the-gram.herokuapp.com/#/)
 
 * [MVP List](https://github.com/moderndayNeo/the-gram/wiki/mvp-list)
 * [Schema](https://github.com/moderndayNeo/the-gram/wiki/schema)
