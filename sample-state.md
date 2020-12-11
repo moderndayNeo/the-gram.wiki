@@ -102,7 +102,14 @@
             },
         },
     },
-    session: { id: 2 }, // current_user's id OR null (not logged in)
+    session: {
+        // current_user's info OR {} (not logged in)
+        id: 2,
+        name: 'Omar Little',
+        username: 'omar',
+        email: 'omar@example.com',
+        bio: 'The Wire',
+    },
     errors: {
         session: [],
         login: ['Incorrect username/password combination'],
