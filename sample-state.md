@@ -112,6 +112,7 @@
     },
     errors: {
         session: [],
+        users: [],
         login: ['Incorrect username/password combination'],
     },
     ui: {
