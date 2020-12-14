@@ -16,11 +16,11 @@
 
 ## `posts and post likes`
 
--   `POST /api/users/:user_id/posts` - create a post
--   `PUT /api/users/:user_id/posts/:id` - update a post
--   `DELETE /api/users/:user_id/posts/:id` - delete a post
-
 -   `GET /api/posts` - returns the information for all posts
+-   `GET /api/posts1` - returns the information for a specific post
+-   `POST /api/posts` - create a post
+-   `PUT /api/posts/:id` - update a post
+-   `DELETE /api/posts/:id` - delete a post
 -   `POST /api/posts/:post_id/likes` - like a post
 -   `DELETE /api/posts/:post_id/likes/:id` - unlike a post
 
