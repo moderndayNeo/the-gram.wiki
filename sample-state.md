@@ -103,12 +103,8 @@
         },
     },
     session: {
-        // current_user's info OR {} (not logged in)
-        id: 2,
-        name: 'Omar Little',
-        username: 'omar',
-        email: 'omar@example.com',
-        bio: 'The Wire',
+        id: 1
+        // current_user's ID or null (not logged in)
     },
     errors: {
         session: [],
