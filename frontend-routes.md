@@ -10,7 +10,7 @@
 ***
 
 * `/<username>`
-    * `UserShowPage`
+    * `Profile`
 * `/<username>/feed`
     * `UsersPosts`
 * `/<username>/saved`
