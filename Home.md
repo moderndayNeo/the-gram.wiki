@@ -1,4 +1,4 @@
-Welcome to the the-gram wiki!
+Welcome to the The-gram wiki!
 
 # The-gram Design Documents
 [The-gram Live](https://adamjz-the-gram.herokuapp.com/#/)
