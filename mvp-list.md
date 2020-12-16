@@ -10,9 +10,8 @@ the-gram, an Instagram clone, is a social media application that allows users to
 ## 3. Posts (13/12/2020, 2 days)
 * Logged in users can create posts
 * Users can view a list of posts
-* Logged in users can edit existing posts
 ## 4. Likes and Comments (16/12/2020, 3 days)
-* Users can like a post
+* Users can like/unlike a post
 * Users can comment on a post
 * Users can like a comment
 * Users can reply to a comment
