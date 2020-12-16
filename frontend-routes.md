@@ -1,59 +1,59 @@
 # Frontend Routes
 
-* `/`
-    * `HomePage`
-* `/login`
-    * `SessionForm`
-* `/signup`
-    * `SessionForm`
+-   `/`
+    -   `HomePage`
+-   `/login`
+    -   `SessionForm`
+-   `/signup`
+    -   `SessionForm`
 
-***
+---
 
-* `/<username>`
-    * `Profile`
-* `/<username>/feed`
-    * `UsersPosts`
-* `/<username>/saved`
-    * `SavedPosts`
-* `/<username>/tagged`
-    * `TaggedPosts`
-* `/<username>/followers`
-    * `UsersFollowers`
-* `/<username>/following`
-    * `FollowedUsers`
+-   `/users/:id`
+    -   `Profile`
+-   `/users/:id/feed`
+    -   `UsersPosts`
+-   `/users/:id/saved`
+    -   `SavedPosts`
+-   `/users/:id/tagged`
+    -   `TaggedPosts`
+-   `/users/:id/followers`
+    -   `UsersFollowers`
+-   `/users/:id/following`
+    -   `FollowedUsers`
 
-***
+---
 
-* `/explore`
-    * `ExplorePage`
-* `/explore/people/suggested`
-    * `SuggestedUsers`
+-   `/explore`
+    -   `ExplorePage`
+-   `/explore/people/suggested`
+    -   `SuggestedUsers`
 
-***
+---
 
-* `/upload`
-    * `PostForm`
+-   `/upload`
+    -   `PostForm`
 
-***
+---
 
-* `/create/style`
-    * `PostStylePage`
-* `/create/details`
-    * `PostDetailsPage`
-* `/create/location`
-    * `AddLocation`
-* `/create/tag`
-    * `TagUsers`
+-   `/create/style`
+    -   `PostStylePage`
+-   `/create/details`
+    -   `PostDetailsPage`
+-   `/create/location`
+    -   `AddLocation`
+-   `/create/tag`
+    -   `TagUsers`
 
-***
+---
 
-* `/accounts/activity`
-    * `Notifications`
-    * `SuggestedPosts`
-* `/accounts/edit`
-    * `UserEditPage`
+-   `/accounts/activity`
+    -   `Notifications`
+    -   `SuggestedPosts`
+-   `/accounts/edit`
+    -   `UserEditPage`
 
-***
+---
 
-* `/direct`
-    * `DirectMessenger`
+-   `/direct`
+    -   `DirectMessenger`
