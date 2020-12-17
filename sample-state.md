@@ -10,6 +10,7 @@
                 bio: '5 time Mr Olympia',
                 photo_url: '/activestorage/aws/828374833.jpg',
                 post_ids: [1, 2, 3, 4],
+                liked_post_ids: [1, 2, 3, 4]
             },
             2: {
                 id: 2,
@@ -19,6 +20,7 @@
                 bio: "A regular at Gold's Gym",
                 photo_url: '/activestorage/aws/27494397483.jpg',
                 post_ids: [5, 6, 7, 8],
+                liked_post_ids: [1, 2, 3, 4]
             },
         },
         posts: {
@@ -29,7 +31,8 @@
                 location: null,
                 photo_url: '/activestorage/aws/273495.jpg',
                 comment_ids: [1, 2, 4, 14],
-                like_ids: [1, 2, 3, 4],
+                liker_ids: [1, 2, 3, 4],
+                num_likes: 34
             },
             2: {
                 id: 2,
@@ -38,7 +41,8 @@
                 location: null,
                 photo_url: '/activestorage/aws/2874758.jpg',
                 comment_ids: [3, 4, 5, 19],
-                like_ids: [5, 6, 7, 8],
+                liker_ids: [5, 6, 7, 8],
+                num_likes: 34
             },
         },
         comments: {
@@ -48,16 +52,9 @@
                 post_id: 4,
                 parent_comment_id: null,
                 content: 'All around me are familiar faces',
-                like_ids: [1, 2, 3, 4],
+                liker_ids: [1, 2, 3, 4],
                 comment_ids: [9, 10, 11, 12],
-            },
-        },
-        likes: {
-            1: {
-                id: 1,
-                liker_id: 3,
-                likeabLe_id: 2,
-                likeable_type: 'post',
+                num_likes: 34
             },
         },
         follows: {
