@@ -165,6 +165,13 @@ belongs_to :post,
 | `created_at`    | datetime  | not null                              |
 | `updated_at`    | datetime  | not null                              |
 
+### Index
+
+```rb
+* index on `[:liker_id, :likeable_type, :likeable_id], unique: true`
+* index on `[:likeable_type, :likeable_id]`
+```
+
 ### Associations
 
 ```rb
@@ -192,8 +199,8 @@ belongs_to :liker,
 belongs_to :followee, polymorphic: true
 
 belongs_to :follower,
-   class_name: :User,
-   foreign_key: :follower_id
+class_name: :User,
+foreign_key: :follower_id
 ```
 
 ## `saves`
@@ -255,22 +262,22 @@ belongs_to :post,
 belongs_to :notifiable, polymorphic: true
 
 belongs_to :notified_user,
-   class_name: :User,
-   foreign_key: :notified_user_id
+    class_name: :User,
+    foreign_key: :notified_user_id
 
 belongs_to :source_user,
-   class_name: :User,
-   foreign_key: :source_user_id
+      class_name: :User,
+      foreign_key: :source_user_id
 
 belongs_to :source_post,
-   class_name: :Post,
-   foreign_key: :source_post_id,
-   optional: true
+      class_name: :Post,
+      foreign_key: :source_post_id,
+      optional: true
 
 belongs_to :source_comment,
-   class_name: :Comment,
-   foreign_key: :source_comment_id,
-   optional: true
+      class_name: :Comment,
+      foreign_key: :source_comment_id,
+      optional: true
 ```
 
 ## `hashtags`
