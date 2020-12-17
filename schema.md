@@ -39,9 +39,7 @@ has_many :post_likes, -> { where likeable_type: "Post" },
    class_name: :Like,
    foreign_key: :liker_id
 
-has_many :liked_posts,
-         through: :post_likes,
-         source: :liker
+has_many :liked_posts, through: :post_likes, source: :liker
 
 has_many :follows, -> { where followee_type: "User" },
     class_name: :Follow,
