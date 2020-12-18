@@ -124,7 +124,7 @@ has_one_attached :photo
 | `author_id`         | integer   | not null, indexed, foreign key (User) |
 | `post_id`           | integer   | not null, indexed, foreign key (Post) |
 | `parent_comment_id` | integer   | null, indexed, foreign key (Comment)  |
-| `content`           | string    | not null, length (300)                |
+| `body`           | string    | not null, length (300)                |
 | `created_at`        | datetime  | not null                              |
 | `updated_at`        | datetime  | not null                              |
 
