@@ -32,7 +32,7 @@
                 photo_url: '/activestorage/aws/273495.jpg',
                 comment_ids: [1, 2, 4, 14],
                 liker_ids: [1, 2, 3, 4],
-                num_likes: 34
+                num_likes: 4
             },
             2: {
                 id: 2,
@@ -41,8 +41,8 @@
                 location: null,
                 photo_url: '/activestorage/aws/2874758.jpg',
                 comment_ids: [3, 4, 5, 19],
-                liker_ids: [5, 6, 7, 8],
-                num_likes: 34
+                liker_ids: [5, 6, 7, 8, 11],
+                num_likes: 5
             },
         },
         comments: {
@@ -54,7 +54,7 @@
                 content: 'All around me are familiar faces',
                 liker_ids: [1, 2, 3, 4],
                 comment_ids: [9, 10, 11, 12],
-                num_likes: 34
+                num_likes: 4
             },
         },
         follows: {
@@ -83,6 +83,7 @@
                 source_user_id: 1,
                 source_post_id: null,
                 source_comment_id: null,
+                time_ago: '6 days'
             },
         },
         hashtags: {
