@@ -1,26 +1,32 @@
 ```js
-{
+ {
     entities: {
         users: {
             1: {
+                // current_user logged in
                 id: 1,
                 name: 'Arnold',
                 username: 'arnie85',
                 email: 'arnie@example.com',
                 bio: '5 time Mr Olympia',
                 photo_url: '/activestorage/aws/828374833.jpg',
-                post_ids: [1, 2, 3, 4],
-                liked_post_ids: [1, 2, 3, 4]
+                num_posts: 10,
+                num_followers: 22,
+                num_following: 12,
+                follower_ids: [1, 2, 3, 4],
+                followed_user_ids: [1, 2, 3, 4],
+                liked_comment_ids: [1, 2, 3, 4],
+                liked_post_ids: [1, 2, 3, 4],
+                saved_post_ids: [1, 2, 3, 4],
             },
             2: {
+                // normal user
                 id: 2,
                 name: 'Franco',
                 username: 'franco87',
                 email: 'franco@example.com',
                 bio: "A regular at Gold's Gym",
                 photo_url: '/activestorage/aws/27494397483.jpg',
-                post_ids: [5, 6, 7, 8],
-                liked_post_ids: [1, 2, 3, 4]
             },
         },
         posts: {
@@ -32,7 +38,7 @@
                 photo_url: '/activestorage/aws/273495.jpg',
                 comment_ids: [1, 2, 4, 14],
                 liker_ids: [1, 2, 3, 4],
-                num_likes: 4
+                num_likes: 34,
             },
             2: {
                 id: 2,
@@ -41,8 +47,8 @@
                 location: null,
                 photo_url: '/activestorage/aws/2874758.jpg',
                 comment_ids: [3, 4, 5, 19],
-                liker_ids: [5, 6, 7, 8, 11],
-                num_likes: 5
+                liker_ids: [5, 6, 7, 8],
+                num_likes: 34,
             },
         },
         comments: {
@@ -51,25 +57,10 @@
                 author_id: 2,
                 post_id: 4,
                 parent_comment_id: null,
-                content: 'All around me are familiar faces',
+                body: 'There are no rainbows without rain',
                 liker_ids: [1, 2, 3, 4],
                 comment_ids: [9, 10, 11, 12],
-                num_likes: 4
-            },
-        },
-        follows: {
-            1: {
-                id: 1,
-                follower_id: 1,
-                followee_id: 2,
-                followee_type: 'User',
-            },
-        },
-        saves: {
-            1: {
-                id: 1,
-                user_id: 1,
-                post_id: 5,
+                num_likes: 34,
             },
         },
         notifications: {
@@ -83,36 +74,37 @@
                 source_user_id: 1,
                 source_post_id: null,
                 source_comment_id: null,
-                time_ago: '6 days'
-            },
-        },
-        hashtags: {
-            1: {
-                id: 1,
-                tag_name: 'food',
-            },
-        },
-        taggings: {
-            1: {
-                id: 1,
-                post_id: 2,
-                hashtag_id: 1,
             },
         },
     },
     session: {
-        id: 1
-        // current_user's ID or null (not logged in)
+        // current_user's ID or null if not logged in
+        id: 1,
     },
     errors: {
-        session: [],
+        session: ['Incorrect username/password combination'],
         users: [],
-        login: ['Incorrect username/password combination'],
     },
     ui: {
-        // ui-relevant state data goes here. No db data here
-        loading: true / false,
-        modal: true / false,
+        postModal: null,
+        commentModal: null,
+        clipboardPopup: false,
+        dmModal: false,
+        editProfilePopup: false,
+        passwordPopup: false,
+    },
+    upload: {
+        originalImage: null,
+        editedImage: null,
+        pageType: 'edit',
+        imageFor: null,
+        adjustments: {
+            filter: 'Normal',
+            rotation: 0,
+            fitWidth: false,
+        },
+        postSubmissionReceived: false,
+        uploading: false,
     },
 }
 ```
