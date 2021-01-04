@@ -10,7 +10,6 @@
 
 -   `GET /api/users` - returns the information for all users
 -   `POST /api/users` - sign up
--   `GET /api/users/:id` - view specific user information
 -   `PUT /api/users/:id` - update a user's information
 -   `DELETE /api/users/:id` - delete a user account
 
@@ -36,21 +35,15 @@
 
 ## `comments and comment likes`
 
--   `GET /api/comments` - view all comments
--   `DELETE /api/comments/:id` - delete a comment
-
--   `POST /api/comments/:comment_id/likes` - like a comment
--   `DELETE /api/comments/:comment_id/likes/:id` - unlike a comment
+-   `POST /api/posts/:postId/comments` - comment on a post
+-   `DELETE /api/posts/:postId/comments/:id` - delete a comment
+-   `POST /api/posts/:postId/comments/:comment_id/likes` - like a comment
+-   `DELETE /api/posts/:postId/comments/:comment_id/likes/:id` - unlike a comment
 
 ## `notifications`
 
--   `GET /api/notifications` - view all notifications
+-   `GET /api/notifications` - get all notifications
 -   `POST /api/notifications` - create new notification
-
--   `POST /api/hashtags` - create new hashtag
-
--   `POST /api/taggings` - tag a user/hashtag
--   `DELETE /api/taggings/:id` - untag a user/hashtag
 
 ## `session`
 
