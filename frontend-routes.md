@@ -1,59 +1,49 @@
 # Frontend Routes
 
 -   `/`
-    -   `HomePage`
+    -   `Home`
 -   `/login`
-    -   `SessionForm`
+    -   `LoginPage`
 -   `/signup`
-    -   `SessionForm`
+    -   `SignupPage`
 
 ---
 
--   `/users/:id`
-    -   `Profile`
--   `/users/:id/feed`
-    -   `UsersPosts`
--   `/users/:id/saved`
-    -   `SavedPosts`
--   `/users/:id/tagged`
-    -   `TaggedPosts`
--   `/users/:id/followers`
-    -   `UsersFollowers`
--   `/users/:id/following`
-    -   `FollowedUsers`
+-   `/posts/:postId`
+    -   `PostShow`
+-   `/posts/:postId/comments`
+    -   `CommentsPage`
 
 ---
 
 -   `/explore`
-    -   `ExplorePage`
+    -   `Explore`
 -   `/explore/people/suggested`
-    -   `SuggestedUsers`
+    -   `Suggested`
 
 ---
 
--   `/upload`
-    -   `PostForm`
+-   `/accounts/edit`
+    -   `EditProfile`
+-   `/accounts/activity`
+    -   `Activity`
+-   `/accounts/password/change`
+    -   `ChangePassword`
 
 ---
 
 -   `/create/style`
-    -   `PostStylePage`
+    -   `PostStyle`
 -   `/create/details`
-    -   `PostDetailsPage`
--   `/create/location`
-    -   `AddLocation`
--   `/create/tag`
-    -   `TagUsers`
+    -   `PostDetails`
 
 ---
 
--   `/accounts/activity`
-    -   `Notifications`
-    -   `SuggestedPosts`
--   `/accounts/edit`
-    -   `UserEditPage`
+-   `/users/:userId`
+    -   `Profile`
+-   `/users/:userId/followers`
+    -   `UsersFollowers`
+-   `/users/:userId/following`
+    -   `FollowedUsers`
 
 ---
-
--   `/direct`
-    -   `DirectMessenger`
