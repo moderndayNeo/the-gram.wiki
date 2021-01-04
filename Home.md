@@ -3,7 +3,6 @@ Welcome to the The-gram wiki!
 # The-gram Design Documents
 [The-gram Live](https://adamjz-the-gram.herokuapp.com/#/)
 
-* [MVP List](https://github.com/moderndayNeo/the-gram/wiki/mvp-list)
 * [Schema](https://github.com/moderndayNeo/the-gram/wiki/schema)
 * [Sample State](https://github.com/moderndayNeo/the-gram/wiki/sample-state)
 * [Frontend routes and components](https://github.com/moderndayNeo/the-gram/wiki/frontend-routes)
